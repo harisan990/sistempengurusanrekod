@@ -1037,7 +1037,7 @@
 
             <div class="mb-6">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
-                    1. Pendaftaran Satu Per Satu
+                    1. PENDAFTARAN BARU
                 </h3>
                 <form id="add-file-form" onsubmit="handleAddFileCode(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
                     <div class="md:col-span-3">
@@ -1112,17 +1112,29 @@
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                         </span>
                         <div>
-                            <p class="text-sm font-extrabold text-slate-900">Klik untuk Pilih &amp; Import Fail Excel (.xlsx / .xls / .csv)</p>
+                            <p class="text-sm font-extrabold text-slate-900">Klik untuk Pilih Fail Excel (.xlsx / .xls / .csv)</p>
                             <p class="text-xs text-slate-500 mt-0.5">
                                 Lajur 1: <strong>No. Fail</strong> &nbsp;•&nbsp; Lajur 2: <strong>Keterangan</strong> (jika kosong, diisi <em>Fail Personal</em> automatik)
                             </p>
+                            <p id="selected-bulk-excel-name" class="text-xs font-bold text-emerald-700 mt-1.5">Belum ada fail dipilih</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">
-                            <i class="fa-solid fa-file-excel"></i>
-                            <span>Pilih Fail Excel Sekarang</span>
+                        <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Pilih File Excel</span>
                         </span>
-                        <input type="file" id="bulk-file-excel-input" accept=".xlsx,.xls,.csv" onchange="importFileCodesFromExcel(event)" class="hidden">
+                        <input type="file" id="bulk-file-excel-input" accept=".xlsx,.xls,.csv" onchange="handleBulkExcelFileSelected(event)" class="hidden">
                     </label>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <span id="bulk-excel-preview-info" class="text-xs text-slate-500">
+                            Pilih fail dahulu, kemudian tekan <strong>Upload File &amp; Daftar File</strong>.
+                        </span>
+                        <button type="button" id="btn-upload-register-bulk-files" onclick="uploadAndRegisterBulkExcelFiles()"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-xs transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Upload File &amp; Daftar File</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2903,34 +2915,37 @@
         function setBulkFileCategory(category) {
             const val = category === 'sulit' ? 'sulit' : 'biasa';
             document.getElementById('bulkFileCategory').value = val;
-            applyCategoryButtonStyle(document.getElementById('btn-bulk-file-type-biasa'), document.getElementById('btn-bulk-file-type-sulit'), val);
+            applyCategoryButtonStyle(
+                document.getElementById('btn-bulk-file-type-biasa'),
+                document.getElementById('btn-bulk-file-type-sulit'),
+                val
+            );
         }
 
         function handleAddFileCode(event) {
             event.preventDefault();
-            const codeInput = document.getElementById('newFileCode');
-            const descInput = document.getElementById('newFileDesc');
-            const code = codeInput.value.trim();
-            const name = descInput.value.trim();
+            const code = (document.getElementById('newFileCode')?.value || '').trim();
+            const name = (document.getElementById('newFileDesc')?.value || '').trim();
             const category = document.getElementById('newFileCategory')?.value === 'sulit' ? 'sulit' : 'biasa';
 
-            if (!code || !name) return;
+            if (!code || !name) {
+                showToast('Sila isi No. Fail Baru dan Keterangan / Klasifikasi Fail.', 'error');
+                return;
+            }
 
-            const duplicateIndex = fileCodes.findIndex(f => f.code.toLowerCase() === code.toLowerCase());
-            if (duplicateIndex !== -1) {
-                fileCodes[duplicateIndex].name = name;
-                fileCodes[duplicateIndex].category = category;
+            const idx = fileCodes.findIndex(f => f.code.toLowerCase() === code.toLowerCase());
+            if (idx !== -1) {
+                fileCodes[idx] = { code, name, category };
                 showToast('No. Fail sedia ada berjaya dikemaskini.', 'success');
             } else {
                 fileCodes.unshift({ code, name, category });
-                showToast(`No. Fail ${category === 'sulit' ? 'Sulit' : 'Biasa'} berjaya didaftarkan.`, 'success');
+                showToast('No. Fail baharu berjaya didaftarkan.', 'success');
             }
 
-            saveUserFileCodes();
-            codeInput.value = '';
-            descInput.value = '';
+            saveUserFileCodes(true);
+            document.getElementById('add-file-form')?.reset();
             setNewFileCategory('biasa');
-            codeInput.focus();
+            renderFileListTable();
         }
 
         function downloadSampleFileExcelTemplate() {
@@ -2941,23 +2956,50 @@
             const sampleRows = [
                 { 'No. Fail': '100-1/2/1', 'Keterangan': 'Pentadbiran Am & Pekeliling' },
                 { 'No. Fail': '800-1/1/13', 'Keterangan': 'Pengurusan Pelantikan' },
-                { 'No. Fail': '700-1/1/6', 'Keterangan': 'Pengurusan Rekod' }
+                { 'No. Fail': '700-1/1/6', 'Keterangan': 'Fail Personal' }
             ];
             const ws = XLSX.utils.json_to_sheet(sampleRows);
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Templat No Fail');
-            XLSX.writeFile(wb, 'Templat_Import_No_Fail.xlsx');
+            XLSX.utils.book_append_sheet(wb, ws, 'Senarai No Fail');
+            XLSX.writeFile(wb, 'Contoh_Import_No_Fail.xlsx');
+            showToast('Fail contoh Excel berjaya dimuat turun.', 'success');
         }
 
-        function importFileCodesFromExcel(event) {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (!file || typeof XLSX === 'undefined') return;
+        let pendingBulkExcelFile = null;
+
+        function handleBulkExcelFileSelected(event) {
+            const file = event.target.files?.[0] || null;
+            pendingBulkExcelFile = file;
+            const nameEl = document.getElementById('selected-bulk-excel-name');
+            const infoEl = document.getElementById('bulk-excel-preview-info');
+
+            if (file) {
+                if (nameEl) nameEl.textContent = `Fail dipilih: ${file.name}`;
+                if (infoEl) infoEl.textContent = `Sedia untuk dimuat naik: ${file.name}. Tekan "Upload File & Daftar File".`;
+            } else {
+                if (nameEl) nameEl.textContent = 'Belum ada fail dipilih';
+                if (infoEl) infoEl.textContent = 'Pilih fail dahulu, kemudian tekan Upload File & Daftar File.';
+            }
+        }
+
+        async function uploadAndRegisterBulkExcelFiles() {
+            const fileInput = document.getElementById('bulk-file-excel-input');
+            const file = pendingBulkExcelFile || fileInput?.files?.[0];
+            if (!file) {
+                showToast('Sila pilih fail Excel (.xlsx / .xls / .csv) terlebih dahulu.', 'error');
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                showToast('Pustaka Excel tidak dapat dimuatkan.', 'error');
+                return;
+            }
 
             const selectedBulkCategory = document.getElementById('bulkFileCategory')?.value === 'sulit' ? 'sulit' : 'biasa';
+            const btn = document.getElementById('btn-upload-register-bulk-files');
+            if (btn) btn.disabled = true;
 
             const reader = new FileReader();
-            reader.onload = (e) => {
+            reader.onload = async (e) => {
                 try {
                     const data = new Uint8Array(e.target.result);
                     const workbook = XLSX.read(data, { type: 'array' });
@@ -2966,6 +3008,7 @@
 
                     let addedCount = 0;
                     let updatedCount = 0;
+
                     rows.forEach((row) => {
                         const keys = Object.keys(row);
                         const codeRaw = row['No. Fail'] ?? row['No Fail'] ?? row['Kod Fail'] ?? (keys[0] ? row[keys[0]] : '');
@@ -2974,6 +3017,7 @@
                         const code = String(codeRaw || '').trim();
                         const name = String(descRaw || '').trim() || 'Fail Personal';
                         const category = selectedBulkCategory;
+
                         if (code && code.toLowerCase() !== 'no. fail' && code.toLowerCase() !== 'no fail') {
                             const idx = fileCodes.findIndex(f => f.code.toLowerCase() === code.toLowerCase());
                             if (idx !== -1) {
@@ -2986,11 +3030,29 @@
                         }
                     });
 
-                    saveUserFileCodes();
+                    if (addedCount === 0 && updatedCount === 0) {
+                        showToast('Tiada baris No. Fail yang sah ditemui dalam fail Excel tersebut.', 'error');
+                        return;
+                    }
+
+                    saveUserFileCodes(false);
+                    if (getCloudUrl()) {
+                        await pushAllToCloud(true);
+                    }
+
+                    pendingBulkExcelFile = null;
+                    if (fileInput) fileInput.value = '';
+                    const nameEl = document.getElementById('selected-bulk-excel-name');
+                    const infoEl = document.getElementById('bulk-excel-preview-info');
+                    if (nameEl) nameEl.textContent = 'Belum ada fail dipilih';
+                    if (infoEl) infoEl.textContent = 'Selesai didaftarkan. Pilih fail lain jika mahu daftar pukal lagi.';
+
                     const catLabel = selectedBulkCategory === 'sulit' ? 'Sulit' : 'Biasa';
-                    showToast(`Import Excel (${catLabel}) selesai: ${addedCount} ditambah, ${updatedCount} dikemaskini.`, 'success');
+                    showToast(`Berjaya! (${catLabel}): ${addedCount} ditambah, ${updatedCount} dikemaskini & diselaraskan ke awan.`, 'success');
                 } catch (_) {
                     showToast('Gagal membaca fail Excel.', 'error');
+                } finally {
+                    if (btn) btn.disabled = false;
                 }
             };
             reader.readAsArrayBuffer(file);
