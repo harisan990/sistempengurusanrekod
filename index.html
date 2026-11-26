@@ -96,11 +96,10 @@
             height: 1px;
         }
 
-        /* Animasi Korporat Halus & Terkawal */
         @keyframes corpPanelReveal {
             from {
                 opacity: 0;
-                transform: translateY(5px);
+                transform: translateY(4px);
             }
             to {
                 opacity: 1;
@@ -108,56 +107,25 @@
             }
         }
 
-        @keyframes corpShrineDrift {
-            0%, 100% {
-                transform: translate3d(0, 0, 0);
-            }
-            50% {
-                transform: translate3d(0, -4px, 0);
-            }
-        }
-
         .animate-card {
-            animation: corpPanelReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .corp-float-subtle {
-            animation: corpShrineDrift 5s ease-in-out infinite;
+            animation: corpPanelReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .corp-card-elevate {
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .corp-card-elevate:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.16);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.16);
         }
 
-        /* Latar Grid Halus & Cahaya Korporat Beranimasi Perlahan */
-        .corp-grid-bg {
-            background-image:
-                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-            background-size: 36px 36px;
-        }
-
-        @keyframes corpOrbFloatA {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-            50% {
-                transform: translate3d(24px, -18px, 0) scale(1.06);
-            }
-        }
-
-        @keyframes corpOrbFloatB {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-            50% {
-                transform: translate3d(-20px, 16px, 0) scale(1.05);
-            }
+        /* Latar Korporat Halus Tanpa Kotak Gelap Menekan */
+        .corp-ambient-bg {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.14), transparent 40%),
+                linear-gradient(135deg, #090d16 0%, #0f172a 52%, #172554 100%);
         }
 
         @keyframes corpBeamSweep {
@@ -167,14 +135,6 @@
             60%, 100% {
                 transform: translateX(240%) skewX(-18deg);
             }
-        }
-
-        .corp-orb-a {
-            animation: corpOrbFloatA 11s ease-in-out infinite;
-        }
-
-        .corp-orb-b {
-            animation: corpOrbFloatB 13s ease-in-out infinite;
         }
 
         .corp-btn-shine {
@@ -189,8 +149,8 @@
             left: 0;
             width: 45%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            animation: corpBeamSweep 4.8s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: corpBeamSweep 5s ease-in-out infinite;
             pointer-events: none;
         }
 
@@ -241,86 +201,72 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- ==================== MUKA DEPAN (LANDING PAGE) ==================== -->
-    <div id="landing-login-screen" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white corp-grid-bg">
-        <!-- Cahaya Latar Korporat Beranimasi -->
-        <div class="pointer-events-none fixed -top-28 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl corp-orb-a"></div>
-        <div class="pointer-events-none fixed -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-blue-600/15 blur-3xl corp-orb-b"></div>
-
-        <div class="relative z-10 min-h-full flex flex-col justify-between px-4 py-6 sm:px-8 sm:py-10 max-w-6xl mx-auto">
-            <!-- Bar Atas Muka Depan -->
-            <header class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800/90">
+    <!-- ==================== MUKA DEPAN (LANDING PAGE — PADAT & MUAT SATU SKRIN) ==================== -->
+    <div id="landing-login-screen" class="fixed inset-0 z-50 overflow-y-auto corp-ambient-bg text-white">
+        <div class="min-h-full flex flex-col justify-between px-4 py-3.5 sm:px-7 sm:py-5 max-w-6xl mx-auto">
+            <!-- Bar Atas Padat -->
+            <header class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-folder-tree"></i>
+                    </span>
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Portal Pengurusan Rekod</p>
-                        <p class="text-xs font-medium text-slate-400">Akses Berpusat &amp; Penyelarasan Data</p>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-sky-300 leading-none">Portal Pengurusan Rekod</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5 leading-none">Akses Berpusat &amp; Penyelarasan Data</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span id="landing-cloud-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span id="landing-cloud-text">Awan Google Sheets Sedia</span>
-                    </span>
-                </div>
+                <span id="landing-cloud-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="landing-cloud-text">Awan Google Sheets Aktif</span>
+                </span>
             </header>
 
-            <!-- Kandungan Utama Muka Depan -->
-            <main class="my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- Kolum Kiri: Tajuk Portal Korporat -->
-                <div class="lg:col-span-6 space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-semibold text-sky-200 tracking-wide">
+            <!-- Kandungan Utama Padat (Jarak Atas-Bawah Dikecilkan) -->
+            <main class="my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Kolum Kiri: Tajuk & Ciri Ringkas -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-semibold text-sky-200">
                         <i class="fa-solid fa-layer-group text-sky-300"></i>
                         <span>Portal Pengurusan Rekod</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
                         Sistem Pengurusan <span class="text-sky-300">Rekod Fail</span>
                     </h1>
 
-                    <!-- Kad Ciri Ringkas Beranimasi -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-sky-500/40 px-3.5 py-3 transition duration-200 corp-card-elevate">
-                            <div class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-2 text-xs">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                            </div>
-                            <p class="text-xs font-bold text-white">Selaras Peranti</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Data dikemas kini terus ke awan</p>
+                    <div class="grid grid-cols-3 gap-2.5 pt-1">
+                        <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-3 py-2.5">
+                            <p class="text-xs font-bold text-sky-300"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Selaras</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Data selari semua peranti</p>
                         </div>
-
-                        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-amber-400/40 px-3.5 py-3 transition duration-200 corp-card-elevate">
-                            <div class="w-8 h-8 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center mb-2 text-xs">
-                                <i class="fa-solid fa-folder-open"></i>
-                            </div>
-                            <p class="text-xs font-bold text-white">Aliran Teratur</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Daftar, draf &amp; No. Fail berasingan</p>
+                        <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-3 py-2.5">
+                            <p class="text-xs font-bold text-amber-300"><i class="fa-solid fa-folder-open mr-1"></i>Teratur</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Surat, draf &amp; No. Fail</p>
                         </div>
-
-                        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-400/40 px-3.5 py-3 transition duration-200 corp-card-elevate">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center mb-2 text-xs">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <p class="text-xs font-bold text-white">Akses Berasingan</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Laluan khusus pengguna &amp; admin</p>
+                        <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-3 py-2.5">
+                            <p class="text-xs font-bold text-emerald-300"><i class="fa-solid fa-shield-halved mr-1"></i>Terkawal</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Akses pengguna &amp; admin</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kolum Kanan: 3 Tab Berasingan (Log Masuk Pengguna | Daftar Pengguna | Log Masuk Admin) -->
-                <div class="lg:col-span-6">
-                    <div class="rounded-3xl bg-white text-slate-900 p-6 sm:p-7 shadow-2xl border border-slate-200 corp-card-elevate">
-                        <!-- Navigasi 3 Halaman Muka Depan -->
-                        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mb-6">
+                <!-- Kolum Kanan: Kad Log Masuk / Daftar / Admin -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xl border border-slate-200">
+                        <!-- Navigasi 3 Tab -->
+                        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-4">
                             <button type="button" id="landing-tab-user-login" onclick="switchLandingTab('user-login')"
-                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer bg-slate-900 text-white shadow-xs">
+                                class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-900 text-white">
                                 <i class="fa-solid fa-user"></i>
                                 <span>Log Masuk Pengguna</span>
                             </button>
                             <button type="button" id="landing-tab-user-register" onclick="switchLandingTab('user-register')"
-                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer text-slate-600 hover:text-slate-900">
+                                class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
                                 <i class="fa-solid fa-user-plus"></i>
                                 <span>Daftar Pengguna</span>
                             </button>
                             <button type="button" id="landing-tab-admin-login" onclick="switchLandingTab('admin-login')"
-                                class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer text-slate-600 hover:text-slate-900">
+                                class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
                                 <i class="fa-solid fa-shield-halved"></i>
                                 <span>Log Masuk Admin</span>
                             </button>
@@ -328,19 +274,19 @@
 
                         <!-- HALAMAN 1 MUKA DEPAN: LOG MASUK PENGGUNA -->
                         <div id="landing-pane-user-login" class="animate-card">
-                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Portal Pengurusan Rekod</p>
-                                    <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Log Masuk Pengguna</h2>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Portal Pengurusan Rekod</p>
+                                    <h2 class="text-lg font-extrabold text-slate-900">Log Masuk Pengguna</h2>
                                 </div>
-                                <span class="w-10 h-10 rounded-2xl bg-slate-900 text-sky-300 flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-xl bg-slate-900 text-sky-300 flex items-center justify-center text-sm">
                                     <i class="fa-solid fa-right-to-bracket"></i>
                                 </span>
                             </div>
 
-                            <form id="user-login-form" onsubmit="handleUserLoginSubmit(event)" class="space-y-4">
+                            <form id="user-login-form" onsubmit="handleUserLoginSubmit(event)" class="space-y-3.5">
                                 <div>
-                                    <label for="user-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    <label for="user-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         ID Pengguna / Nombor Kad Pengenalan
                                     </label>
                                     <div class="relative">
@@ -349,12 +295,12 @@
                                         </span>
                                         <input type="text" id="user-login-id" required autocomplete="username"
                                             placeholder="Masukkan ID Pengguna atau No. Kad Pengenalan"
-                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 transition">
+                                            class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
                                         <label for="user-login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
                                             Kata Laluan
                                         </label>
@@ -369,7 +315,7 @@
                                         </span>
                                         <input type="password" id="user-login-password" required autocomplete="current-password"
                                             placeholder="Masukkan kata laluan anda"
-                                            class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 transition">
+                                            class="w-full pl-10 pr-11 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800">
                                         <button type="button" onclick="toggleInputPassword('user-login-password', 'user-login-eye')"
                                             class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer">
                                             <i id="user-login-eye" class="fa-solid fa-eye text-xs"></i>
@@ -377,19 +323,19 @@
                                     </div>
                                 </div>
 
-                                <div id="user-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700 flex items-start gap-2">
+                                <div id="user-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700 flex items-start gap-2">
                                     <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
                                     <span id="user-login-error-text">ID Pengguna / No. Kad Pengenalan atau kata laluan tidak sah.</span>
                                 </div>
 
                                 <button type="submit"
-                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-md transition duration-200 cursor-pointer">
+                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-arrow-right-to-bracket text-sky-300"></i>
                                     <span>Log Masuk Pengguna</span>
                                 </button>
                             </form>
 
-                            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                            <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                                 <span>Belum mempunyai akaun?</span>
                                 <button type="button" onclick="switchLandingTab('user-register')"
                                     class="font-bold text-slate-900 hover:underline cursor-pointer">
@@ -400,33 +346,31 @@
 
                         <!-- HALAMAN 2 MUKA DEPAN: DAFTAR PENGGUNA BAHARU -->
                         <div id="landing-pane-user-register" class="hidden animate-card">
-                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Portal Pengurusan Rekod</p>
-                                    <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Daftar Pengguna Baharu</h2>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Portal Pengurusan Rekod</p>
+                                    <h2 class="text-lg font-extrabold text-slate-900">Daftar Pengguna Baharu</h2>
                                 </div>
-                                <span class="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-sm">
                                     <i class="fa-solid fa-user-plus"></i>
                                 </span>
                             </div>
 
-                            <form id="self-register-form" onsubmit="handleSelfRegisterSubmit(event)" class="space-y-3.5">
+                            <form id="self-register-form" onsubmit="handleSelfRegisterSubmit(event)" class="space-y-3">
                                 <div>
                                     <label for="reg-user-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         Nama Penuh Pengguna <span class="text-red-600">*</span>
                                     </label>
-                                    <input type="text" id="reg-user-name" required
-                                        placeholder="Masukkan nama penuh pengguna"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700 transition">
+                                    <input type="text" id="reg-user-name" required placeholder="Masukkan nama penuh pengguna"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 </div>
 
                                 <div>
                                     <label for="reg-user-ic" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         ID Pengguna / Nombor Kad Pengenalan <span class="text-red-600">*</span>
                                     </label>
-                                    <input type="text" id="reg-user-ic" required
-                                        placeholder="Masukkan ID Pengguna atau No. Kad Pengenalan"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700 transition">
+                                    <input type="text" id="reg-user-ic" required placeholder="Masukkan ID Pengguna atau No. Kad Pengenalan"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -434,31 +378,28 @@
                                         <label for="reg-user-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                             Kata Laluan <span class="text-red-600">*</span>
                                         </label>
-                                        <input type="password" id="reg-user-password" required minlength="4"
-                                            placeholder="Minimum 4 aksara"
-                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700 transition">
+                                        <input type="password" id="reg-user-password" required minlength="4" placeholder="Minimum 4 aksara"
+                                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                     </div>
                                     <div>
                                         <label for="reg-user-confirm" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                             Sahkan Kata Laluan <span class="text-red-600">*</span>
                                         </label>
-                                        <input type="password" id="reg-user-confirm" required minlength="4"
-                                            placeholder="Ulang kata laluan"
-                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700 transition">
+                                        <input type="password" id="reg-user-confirm" required minlength="4" placeholder="Ulang kata laluan"
+                                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                     </div>
                                 </div>
 
-                                <div id="self-register-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2 text-xs font-medium text-red-700">
-                                </div>
+                                <div id="self-register-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700"></div>
 
                                 <button type="submit"
-                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-md transition duration-200 cursor-pointer">
+                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-user-check"></i>
                                     <span>Daftar &amp; Simpan Akaun</span>
                                 </button>
                             </form>
 
-                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                                 <span>Sudah daftar akaun?</span>
                                 <button type="button" onclick="switchLandingTab('user-login')"
                                     class="font-bold text-slate-900 hover:underline cursor-pointer">
@@ -467,78 +408,65 @@
                             </div>
                         </div>
 
-                        <!-- HALAMAN KHAS MUKA DEPAN: LUPA KATA LALUAN (HANTAR PERMOHONAN KE ADMIN) -->
+                        <!-- HALAMAN LUPA KATA LALUAN -->
                         <div id="landing-pane-forgot-password" class="hidden animate-card">
-                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Portal Pengurusan Rekod</p>
-                                    <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Tetapan Semula Kata Laluan</h2>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Portal Pengurusan Rekod</p>
+                                    <h2 class="text-lg font-extrabold text-slate-900">Tetapan Semula Kata Laluan</h2>
                                 </div>
-                                <span class="w-10 h-10 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-sm">
                                     <i class="fa-solid fa-key"></i>
                                 </span>
                             </div>
 
-                            <form id="forgot-password-form" onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4">
+                            <form id="forgot-password-form" onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3">
                                 <div>
-                                    <label for="forgot-user-ic" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    <label for="forgot-user-ic" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         No. Kad Pengenalan / ID Pengguna <span class="text-red-600">*</span>
                                     </label>
-                                    <div class="relative">
-                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                                            <i class="fa-solid fa-id-card text-xs"></i>
-                                        </span>
-                                        <input type="text" id="forgot-user-ic" required
-                                            placeholder="Masukkan No. IC atau ID Pengguna berdaftar"
-                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
+                                    <input type="text" id="forgot-user-ic" required placeholder="Masukkan No. IC atau ID Pengguna berdaftar"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="forgot-new-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                            Kata Laluan Baharu <span class="text-red-600">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input type="password" id="forgot-new-password" required minlength="4" placeholder="Min. 4 aksara"
+                                                class="w-full px-3.5 pr-10 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                            <button type="button" onclick="toggleInputPassword('forgot-new-password', 'forgot-new-eye')"
+                                                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer">
+                                                <i id="forgot-new-eye" class="fa-solid fa-eye text-xs"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="forgot-confirm-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                            Sahkan Kata Laluan <span class="text-red-600">*</span>
+                                        </label>
+                                        <input type="password" id="forgot-confirm-password" required minlength="4" placeholder="Ulang kata laluan"
+                                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label for="forgot-new-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                                        Kata Laluan Baharu <span class="text-red-600">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                                            <i class="fa-solid fa-lock text-xs"></i>
-                                        </span>
-                                        <input type="password" id="forgot-new-password" required minlength="4"
-                                            placeholder="Masukkan kata laluan baharu (min. 4 aksara)"
-                                            class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
-                                        <button type="button" onclick="toggleInputPassword('forgot-new-password', 'forgot-new-eye')"
-                                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer">
-                                            <i id="forgot-new-eye" class="fa-solid fa-eye text-xs"></i>
-                                        </button>
-                                    </div>
-                                </div>
+                                <div id="forgot-password-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700"></div>
 
-                                <div>
-                                    <label for="forgot-confirm-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                                        Sahkan Kata Laluan Baharu <span class="text-red-600">*</span>
-                                    </label>
-                                    <input type="password" id="forgot-confirm-password" required minlength="4"
-                                        placeholder="Ulang kata laluan baharu"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
-                                </div>
-
-                                <div id="forgot-password-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700"></div>
-
-                                <div id="forgot-password-success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-3 text-xs font-medium text-emerald-800 space-y-1">
-                                    <p class="font-bold flex items-center gap-1.5">
-                                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                                        <span>Permohonan Reset Kata Laluan Dihantar ke Admin</span>
-                                    </p>
-                                    <p id="forgot-password-success-detail" class="text-[11px] text-emerald-700"></p>
+                                <div id="forgot-password-success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-xs font-medium text-emerald-800">
+                                    <p class="font-bold"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Permohonan Reset Kata Laluan Dihantar ke Admin</p>
+                                    <p id="forgot-password-success-detail" class="text-[11px] text-emerald-700 mt-0.5"></p>
                                 </div>
 
                                 <button type="submit"
-                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold shadow-md transition duration-200 cursor-pointer">
+                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-extrabold shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-paper-plane"></i>
                                     <span>Hantar Permohonan Reset Kata Laluan</span>
                                 </button>
                             </form>
 
-                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                                 <span>Ingat kata laluan anda?</span>
                                 <button type="button" onclick="switchLandingTab('user-login')"
                                     class="font-bold text-slate-900 hover:underline cursor-pointer">
@@ -547,44 +475,42 @@
                             </div>
                         </div>
 
-                        <!-- HALAMAN 3 MUKA DEPAN: LOG MASUK ADMIN (TERASING) -->
+                        <!-- HALAMAN 3 MUKA DEPAN: LOG MASUK ADMIN -->
                         <div id="landing-pane-admin-login" class="hidden animate-card">
-                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Portal Pengurusan Rekod</p>
-                                    <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Log Masuk Admin</h2>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Portal Pengurusan Rekod</p>
+                                    <h2 class="text-lg font-extrabold text-slate-900">Log Masuk Admin</h2>
                                 </div>
-                                <span class="w-10 h-10 rounded-2xl bg-rose-700 text-white flex items-center justify-center">
+                                <span class="w-9 h-9 rounded-xl bg-rose-700 text-white flex items-center justify-center text-sm">
                                     <i class="fa-solid fa-user-shield"></i>
                                 </span>
                             </div>
 
-                            <form id="landing-admin-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                            <form id="landing-admin-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-3.5">
                                 <div>
-                                    <label for="admin-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    <label for="admin-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         ID Admin / Username
                                     </label>
                                     <div class="relative">
                                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
                                             <i class="fa-solid fa-shield-halved text-xs"></i>
                                         </span>
-                                        <input type="text" id="admin-login-id" required autocomplete="username"
-                                            placeholder="Masukkan ID Admin"
-                                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-700 transition">
+                                        <input type="text" id="admin-login-id" required autocomplete="username" placeholder="Masukkan ID Admin"
+                                            class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-700">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label for="admin-login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    <label for="admin-login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                                         Kata Laluan Admin
                                     </label>
                                     <div class="relative">
                                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
                                             <i class="fa-solid fa-key text-xs"></i>
                                         </span>
-                                        <input type="password" id="admin-login-password" required autocomplete="current-password"
-                                            placeholder="Masukkan kata laluan admin"
-                                            class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-700 transition">
+                                        <input type="password" id="admin-login-password" required autocomplete="current-password" placeholder="Masukkan kata laluan admin"
+                                            class="w-full pl-10 pr-11 py-2 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-700">
                                         <button type="button" onclick="toggleInputPassword('admin-login-password', 'admin-login-eye')"
                                             class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer">
                                             <i id="admin-login-eye" class="fa-solid fa-eye text-xs"></i>
@@ -592,19 +518,19 @@
                                     </div>
                                 </div>
 
-                                <div id="admin-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700 flex items-start gap-2">
+                                <div id="admin-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700 flex items-start gap-2">
                                     <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
                                     <span>ID Admin atau kata laluan admin tidak sah.</span>
                                 </div>
 
                                 <button type="submit"
-                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-bold shadow-md transition duration-200 cursor-pointer">
+                                    class="corp-btn-shine w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-bold shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-unlock"></i>
                                     <span>Log Masuk Admin</span>
                                 </button>
                             </form>
 
-                            <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                            <div class="mt-3.5 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
                                 <span>Akses kawalan pengguna &amp; pentadbir</span>
                                 <span class="text-rose-700 font-semibold">Mod Pentadbir</span>
                             </div>
@@ -613,8 +539,8 @@
                 </div>
             </main>
 
-            <!-- Kaki Muka Depan -->
-            <footer class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <!-- Kaki Padat -->
+            <footer class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
                 <span>Portal Pengurusan Rekod</span>
                 <span>Sistem Pengurusan Rekod Fail</span>
             </footer>
@@ -625,7 +551,6 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <!-- Identiti Sistem & Pengguna Aktif -->
                 <div class="flex items-center gap-3.5">
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 flex items-center justify-center text-sky-300 shadow-xs shrink-0 border border-slate-700">
                         <i class="fa-solid fa-folder-tree text-lg"></i>
@@ -650,13 +575,10 @@
                                 <span id="autosync-status-text">Tersimpan Auto</span>
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 mt-0.5">
-                            Portal Pengurusan Rekod
-                        </p>
+                        <p class="text-xs text-slate-500 mt-0.5">Portal Pengurusan Rekod</p>
                     </div>
                 </div>
 
-                <!-- Butang Kawalan Utama -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="logoutToLandingScreen()"
                         class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">
@@ -665,8 +587,7 @@
                     </button>
 
                     <button type="button" id="btn-cloud-sync" onclick="manualCloudSync()"
-                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-700 text-white hover:bg-sky-800 shadow-xs transition cursor-pointer"
-                        title="Segerak & tarik data terkini daripada Google Sheets">
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-700 text-white hover:bg-sky-800 shadow-xs transition cursor-pointer">
                         <i id="cloud-sync-icon" class="fa-solid fa-rotate"></i>
                         <span id="cloud-sync-label">Segerak Awan</span>
                     </button>
@@ -685,7 +606,7 @@
                 </div>
             </div>
 
-            <!-- BAR NAVIGASI UTAMA PENGGUNA (2 PAGE BESAR: REKOD SURAT & KEMASKINI NOMBOR FAIL) -->
+            <!-- BAR NAVIGASI UTAMA PENGGUNA -->
             <nav id="user-pages-navbar" class="hidden mt-4 pt-3.5 border-t border-slate-100">
                 <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
                     <button type="button" id="main-tab-rekod-surat" onclick="switchUserMainSection('rekod-surat')"
@@ -723,7 +644,7 @@
     <!-- ==================== KANDUNGAN UTAMA ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 print-container">
 
-        <!-- SUB-NAVIGASI DALAM PAGE BESAR 1: REKOD SURAT -->
+        <!-- SUB-NAVIGASI REKOD SURAT -->
         <div id="subnav-rekod-surat" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-2.5 sm:p-3 no-print animate-card">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" id="nav-user-daftar" onclick="navigateUserPage('user-daftar')"
@@ -748,7 +669,7 @@
             </div>
         </div>
 
-        <!-- SUB-NAVIGASI DALAM PAGE BESAR 2: KEMASKINI NOMBOR FAIL -->
+        <!-- SUB-NAVIGASI KEMASKINI NOMBOR FAIL -->
         <div id="subnav-kemaskini-fail" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-2.5 sm:p-3 no-print animate-card">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button" id="nav-fail-daftar" onclick="navigateUserPage('fail-daftar')"
@@ -766,9 +687,7 @@
             </div>
         </div>
 
-        <!-- =========================================================================
-             BAHAGIAN PENGGUNA - HALAMAN 1: DAFTAR SURAT SAHAJA
-             ========================================================================= -->
+        <!-- BAHAGIAN PENGGUNA - HALAMAN 1: DAFTAR SURAT -->
         <section id="page-user-daftar" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 no-print animate-card corp-card-elevate">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
@@ -797,7 +716,6 @@
                 <input type="hidden" id="edit-id" value="">
                 <input type="hidden" id="edit-source" value="">
 
-                <!-- Baris 1: Jenis Rekod, Kategori & Tarikh Daftar -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                     <div class="md:col-span-4">
                         <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -846,7 +764,6 @@
                     </div>
                 </div>
 
-                <!-- Baris 2: No. Fail Personal & Bilangan Kandungan (Sebelah No. Fail) -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                     <div class="md:col-span-8 relative">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -883,7 +800,6 @@
                     </div>
                 </div>
 
-                <!-- Baris 3: Tajuk Surat & Tarikh Surat -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                     <div class="md:col-span-8">
                         <label for="tajukSurat" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -903,7 +819,6 @@
                     </div>
                 </div>
 
-                <!-- Baris 4: Daripada / Kepada & Catatan -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label id="label-agensi" for="agensiSurat" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -924,7 +839,6 @@
                     </div>
                 </div>
 
-                <!-- Butang Tindakan: Simpan Sebagai Draf ATAU Daftar & Simpan Rekod Surat -->
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
                     <button type="button" onclick="saveAsDraft()"
                         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs sm:text-sm font-bold transition cursor-pointer">
@@ -947,11 +861,8 @@
             </form>
         </section>
 
-        <!-- =========================================================================
-             BAHAGIAN PENGGUNA - HALAMAN 2: SENARAI SURAT YANG TELAH DIDAFTARKAN
-             ========================================================================= -->
+        <!-- BAHAGIAN PENGGUNA - HALAMAN 2: SENARAI SURAT DIDAFTARKAN -->
         <div id="page-user-senarai" class="hidden space-y-6 animate-card">
-            <!-- Kad Ringkasan Statistik -->
             <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
                 <button type="button" onclick="setFilter('all')" id="card-filter-all"
                     class="text-left bg-white rounded-2xl p-4 border-2 border-slate-900 shadow-xs transition cursor-pointer corp-card-elevate">
@@ -990,7 +901,6 @@
                 </button>
             </section>
 
-            <!-- Jadual Senarai Surat Didaftarkan -->
             <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 corp-card-elevate">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 mb-4 border-b border-slate-100 no-print">
                     <div>
@@ -1007,7 +917,6 @@
                         </p>
                     </div>
 
-                    <!-- Kawalan Carian & Tapisan -->
                     <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
                         <div class="relative min-w-[200px]">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -1067,14 +976,12 @@
                         <i class="fa-regular fa-folder-open text-xl"></i>
                     </div>
                     <p class="text-sm font-semibold text-slate-700">Tiada rekod didaftarkan</p>
-                    <p class="text-xs text-slate-500 mt-1">Klik <strong>1. Daftar Surat</strong> untuk mendaftarkan rekod baharu.</p>
+                    <p class="text-xs text-slate-500 mt-1">Klik <strong>Daftar Surat</strong> untuk mendaftarkan rekod baharu.</p>
                 </div>
             </section>
         </div>
 
-        <!-- =========================================================================
-             BAHAGIAN PENGGUNA - HALAMAN 3: SENARAI DRAF SURAT
-             ========================================================================= -->
+        <!-- BAHAGIAN PENGGUNA - HALAMAN 3: DRAF SURAT -->
         <section id="page-user-draf" class="hidden bg-white rounded-2xl border border-amber-200 shadow-xs p-5 sm:p-6 no-print animate-card corp-card-elevate">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
                 <div class="flex items-center gap-3">
@@ -1121,9 +1028,7 @@
             </div>
         </section>
 
-        <!-- =========================================================================
-             BAHAGIAN KEMASKINI NOMBOR FAIL - HALAMAN 1: DAFTAR NO. FAIL (SATU / PUKAL)
-             ========================================================================= -->
+        <!-- BAHAGIAN KEMASKINI NOMBOR FAIL - HALAMAN 1: DAFTAR NO. FAIL -->
         <section id="page-fail-daftar" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 no-print animate-card corp-card-elevate">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
                 <div class="flex items-center gap-3">
@@ -1143,7 +1048,6 @@
                 </div>
             </div>
 
-            <!-- Borang 1: Tambah Satu Per Satu -->
             <div class="mb-6">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
                     1. Pendaftaran Satu Per Satu
@@ -1183,7 +1087,6 @@
                 </form>
             </div>
 
-            <!-- Borang 2: Pendaftaran Secara Pukal Melalui Import Excel -->
             <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
@@ -1237,9 +1140,7 @@
             </div>
         </section>
 
-        <!-- =========================================================================
-             BAHAGIAN KEMASKINI NOMBOR FAIL - HALAMAN 2: SENARAI NO. FAIL (20 / HALAMAN)
-             ========================================================================= -->
+        <!-- BAHAGIAN KEMASKINI NOMBOR FAIL - HALAMAN 2: SENARAI NO. FAIL -->
         <section id="page-fail-senarai" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 animate-card corp-card-elevate">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-slate-100 no-print">
                 <div>
@@ -1275,11 +1176,8 @@
                 </div>
             </div>
 
-            <!-- Bar Tindakan Pukal -->
             <div id="bulk-file-actions" class="hidden flex flex-wrap items-center justify-between gap-3 mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 no-print">
-                <span id="selected-files-count" class="text-xs sm:text-sm font-semibold text-amber-950">
-                    0 No. Fail dipilih
-                </span>
+                <span id="selected-files-count" class="text-xs sm:text-sm font-semibold text-amber-950">0 No. Fail dipilih</span>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="clearFileSelection()"
                         class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
@@ -1293,14 +1191,12 @@
                 </div>
             </div>
 
-            <!-- Jadual Senarai No. Fail (20 per halaman) -->
             <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="min-w-full divide-y divide-slate-200 text-left">
                     <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
                         <tr>
                             <th class="py-3 px-3 w-10 text-center no-print">
                                 <input type="checkbox" id="select-all-files" onchange="toggleSelectAllFiles(this)"
-                                    title="Pilih semua dalam halaman ini"
                                     class="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-800 cursor-pointer">
                             </th>
                             <th class="py-3 px-4 w-14">Bil.</th>
@@ -1315,11 +1211,8 @@
                 </table>
             </div>
 
-            <!-- Kawalan Halaman (Pagination: 20 item per halaman) -->
             <div id="file-pagination-bar" class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
-                <p id="file-pagination-info" class="text-xs font-medium text-slate-600">
-                    Memaparkan 0 - 0 daripada 0 rekod
-                </p>
+                <p id="file-pagination-info" class="text-xs font-medium text-slate-600">Memaparkan 0 - 0 daripada 0 rekod</p>
                 <div class="flex items-center gap-1.5">
                     <button type="button" id="btn-file-prev" onclick="changeFilePage(-1)"
                         class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
@@ -1336,11 +1229,8 @@
             </div>
         </section>
 
-        <!-- =========================================================================
-             BAHAGIAN ADMIN EKSKLUSIF (TIADA BAHAGIAN PENGGUNA / NO. FAIL)
-             ========================================================================= -->
+        <!-- BAHAGIAN ADMIN EKSKLUSIF -->
         <section id="page-admin-only" class="hidden space-y-6 animate-card">
-            <!-- Banner Pentadbir -->
             <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 text-white rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
                 <div class="flex items-center gap-3">
                     <span class="w-11 h-11 rounded-xl bg-slate-800 text-sky-300 flex items-center justify-center border border-slate-700">
@@ -1363,7 +1253,6 @@
                 </div>
             </div>
 
-            <!-- Kad Notifikasi Permohonan Reset Kata Laluan Pengguna -->
             <section id="admin-reset-requests-card" class="hidden bg-amber-50/90 rounded-2xl border-2 border-amber-400 shadow-xs p-5 sm:p-6 no-print animate-card">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-amber-200">
                     <div class="flex items-center gap-3">
@@ -1398,7 +1287,6 @@
                 </div>
             </section>
 
-            <!-- Kad 1: Senarai Pengguna Berdaftar (Beserta Lajur Kata Laluan di Sebelah No. IC / ID) -->
             <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 corp-card-elevate">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-100 no-print">
                     <div class="flex items-center gap-2.5">
@@ -1422,7 +1310,6 @@
                     </div>
                 </div>
 
-                <!-- Borang Daftar Pengguna oleh Admin -->
                 <form id="register-portal-user-form" onsubmit="handleRegisterPortalUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 no-print">
                     <div class="sm:col-span-4">
                         <label for="new-user-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
@@ -1454,7 +1341,6 @@
                     </div>
                 </form>
 
-                <!-- Jadual Pengguna dengan Lajur Kata Laluan di Sebelah No. IC / ID -->
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="min-w-full divide-y divide-slate-200 text-left">
                         <thead class="bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
@@ -1472,7 +1358,6 @@
                 </div>
             </section>
 
-            <!-- Kad 2: Pengurusan Akaun Admin -->
             <section class="bg-white rounded-2xl border border-rose-200 shadow-xs p-5 sm:p-6 no-print corp-card-elevate">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
@@ -1556,7 +1441,6 @@
             </section>
         </section>
 
-        <!-- Bekas Cetakan Khas Sementara (Untuk No. Fail & Admin) -->
         <section id="custom-print-container" class="hidden bg-white p-4">
             <table class="min-w-full divide-y divide-slate-200 text-left">
                 <thead id="custom-print-thead" class="bg-slate-900 text-white text-xs uppercase tracking-wider"></thead>
@@ -1565,12 +1449,11 @@
         </section>
     </main>
 
-    <!-- Bar Tatal Mendatar Biru Terapung -->
     <div id="floating-hscroll-bar" class="floating-hscroll-bar hidden no-print">
         <div id="floating-hscroll-spacer" class="floating-hscroll-spacer"></div>
     </div>
 
-    <!-- ==================== MODAL PILIHAN CETAK ==================== -->
+    <!-- MODAL PILIHAN CETAK -->
     <div id="print-choice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 animate-card">
             <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
@@ -1588,7 +1471,6 @@
                 </button>
             </div>
 
-            <!-- Pilihan 3 Butang: Biasa | Sulit | Semua -->
             <div id="print-options-three" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button type="button" onclick="executePrintByCategory('biasa')"
                     class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-slate-800 bg-slate-50 hover:bg-slate-100 text-slate-900 transition cursor-pointer">
@@ -1618,7 +1500,6 @@
                 </button>
             </div>
 
-            <!-- Pilihan Khas Admin -->
             <div id="print-options-admin" class="hidden">
                 <button type="button" onclick="executePrintAdminUsers()"
                     class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-rose-700 bg-rose-50/70 hover:bg-rose-100 text-rose-950 transition cursor-pointer">
@@ -1646,7 +1527,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL TETAPAN AWAN GOOGLE SHEETS ==================== -->
+    <!-- MODAL TETAPAN AWAN GOOGLE SHEETS -->
     <div id="cloud-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 animate-card">
             <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
@@ -1671,9 +1552,6 @@
                     </label>
                     <input type="url" id="cloud-webapp-url" placeholder="https://script.google.com/macros/s/.../exec"
                         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-sky-600">
-                    <p class="text-[11px] text-slate-500 mt-1">
-                        Tampal Web App URL Google Sheets baharu anda di sini dan tekan <strong>Simpan Pautan</strong>.
-                    </p>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -1703,7 +1581,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL PENGESAHAN TINDAKAN ==================== -->
+    <!-- MODAL PENGESAHAN TINDAKAN -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4 no-print">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 animate-card">
             <h3 id="confirm-title" class="text-base font-bold text-slate-900">Sahkan Tindakan</h3>
@@ -1721,7 +1599,7 @@
         </div>
     </div>
 
-    <!-- ==================== NOTIFIKASI TOAST ==================== -->
+    <!-- NOTIFIKASI TOAST -->
     <div id="toast" class="fixed bottom-12 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold text-white transition no-print">
         <i id="toast-icon" class="fa-solid fa-circle-check"></i>
         <span id="toast-message">Berjaya</span>
@@ -1730,7 +1608,6 @@
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
     <script>
-        // ==================== KUNCI STORAN & KONFIGURASI AWAN ====================
         const STORAGE_LETTERS_PREFIX = 'rela_v2_letters_';
         const STORAGE_DRAFTS_PREFIX = 'rela_v2_drafts_';
         const STORAGE_FILES_PREFIX = 'rela_v2_files_';
@@ -1739,7 +1616,7 @@
         const STORAGE_PORTAL_USERS_KEY = 'rela_v2_portal_users';
         const STORAGE_RESET_REQUESTS_KEY = 'rela_v2_reset_requests';
 
-        const SESSION_ROLE_KEY = 'rela_v2_session_role'; // 'user' | 'admin'
+        const SESSION_ROLE_KEY = 'rela_v2_session_role';
         const SESSION_ACTIVE_USER_KEY = 'rela_v2_active_user_key';
         const SESSION_ACTIVE_USER_NAME_KEY = 'rela_v2_active_user_name';
         const SESSION_USER_PAGE_KEY = 'rela_v2_active_user_page';
@@ -1751,11 +1628,9 @@
         ];
 
         const DEFAULT_PORTAL_USERS = [];
-
         const FILES_PER_PAGE = 20;
 
-        // ==================== PEMBOLEHUBAH KEADAAN SISTEM ====================
-        let currentRole = null; // null | 'user' | 'admin'
+        let currentRole = null;
         let currentUserPage = 'user-daftar';
         let currentFilter = 'all';
         let activePrintCategory = null;
@@ -1776,7 +1651,6 @@
         let cloudPushTimer = null;
         let isCloudSyncing = false;
 
-        // ==================== PERMULAAN APLIKASI ====================
         document.addEventListener('DOMContentLoaded', async () => {
             loadGlobalAccounts();
             initCloudSettingsUI();
@@ -1815,7 +1689,6 @@
             });
         });
 
-        // ==================== UTILITI IDENTITI PENGGUNA ====================
         function normalizeUserKey(rawId) {
             return String(rawId || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'guest';
         }
@@ -1842,7 +1715,6 @@
             }
         }
 
-        // ==================== MUKA DEPAN (4 HALAMAN TERASING) ====================
         function switchLandingTab(tabName) {
             const tabs = {
                 'user-login': document.getElementById('landing-tab-user-login'),
@@ -1859,11 +1731,7 @@
             Object.keys(panes).forEach(key => {
                 const pane = panes[key];
                 if (!pane) return;
-                if (key === tabName) {
-                    pane.classList.remove('hidden');
-                } else {
-                    pane.classList.add('hidden');
-                }
+                pane.classList.toggle('hidden', key !== tabName);
             });
 
             Object.keys(tabs).forEach(key => {
@@ -1871,14 +1739,14 @@
                 if (!btn) return;
                 if (key === tabName) {
                     if (key === 'user-login') {
-                        btn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer bg-slate-900 text-white shadow-xs';
+                        btn.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-900 text-white';
                     } else if (key === 'user-register') {
-                        btn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer bg-emerald-700 text-white shadow-xs';
+                        btn.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-700 text-white';
                     } else {
-                        btn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer bg-rose-700 text-white shadow-xs';
+                        btn.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-rose-700 text-white';
                     }
                 } else {
-                    btn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition duration-200 cursor-pointer text-slate-600 hover:text-slate-900';
+                    btn.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
                 }
             });
         }
@@ -2133,7 +2001,6 @@
             showToast('Anda telah log keluar.', 'success');
         }
 
-        // ==================== RUANG KERJA PENGGUNA vs ADMIN ====================
         function enterUserWorkspace(initialPage = 'user-daftar') {
             currentRole = 'user';
             document.getElementById('landing-login-screen')?.classList.add('hidden');
@@ -2221,11 +2088,7 @@
                 const sectionEl = document.getElementById(`page-${pid}`);
                 const navBtn = document.getElementById(`nav-${pid}`);
                 if (sectionEl) {
-                    if (pid === pageId) {
-                        sectionEl.classList.remove('hidden');
-                    } else {
-                        sectionEl.classList.add('hidden');
-                    }
+                    sectionEl.classList.toggle('hidden', pid !== pageId);
                 }
                 if (navBtn) {
                     if (pid === pageId) {
@@ -2259,7 +2122,6 @@
             requestAnimationFrame(syncFloatingScrollbarWidth);
         }
 
-        // ==================== STORAN DATA PENGGUNA & GLOBAL ====================
         function loadGlobalAccounts() {
             try {
                 const rawAdmins = localStorage.getItem(STORAGE_ADMINS_KEY);
@@ -2393,7 +2255,6 @@
             if (mainFailBadge) mainFailBadge.textContent = fileCodes.length;
         }
 
-        // ==================== PENYELARASAN AWAN GOOGLE SHEETS ====================
         function getCloudUrl() {
             const saved = (localStorage.getItem(STORAGE_CLOUD_URL_KEY) || '').trim();
             return saved || PRESET_GOOGLE_SHEETS_URL;
@@ -2639,7 +2500,6 @@
             }
         }
 
-        // ==================== FORMAT TARIKH & NORMALISASI ====================
         function formatDateDisplay(dateStr) {
             if (!dateStr) return '-';
             const raw = String(dateStr).trim();
@@ -2687,7 +2547,6 @@
             };
         }
 
-        // ==================== BORANG DAFTAR SURAT & DRAF ====================
         function setDefaultDates() {
             const today = new Date().toISOString().split('T')[0];
             const el = document.getElementById('tarikhDaftar');
@@ -2924,23 +2783,6 @@
             setDefaultDates();
         }
 
-        function deleteLetter(id) {
-            const item = letters.find(l => l.id === id);
-            if (!item) return;
-            openConfirmModal(
-                'Padam Rekod',
-                `Padam rekod "${item.tajuk}" (${item.noFail})?`,
-                () => {
-                    letters = letters.filter(l => l.id !== id);
-                    saveUserLetters();
-                    renderStats();
-                    renderTable();
-                    showToast('Rekod berjaya dipadam.', 'success');
-                }
-            );
-        }
-
-        // ==================== HALAMAN 3: DRAF SURAT ====================
         function finalizeDraftDirectly(id) {
             const item = drafts.find(d => d.id === id);
             if (!item) return;
@@ -3038,7 +2880,6 @@
             }).join('');
         }
 
-        // ==================== KEMASKINI NOMBOR FAIL (DAFTAR & SENARAI 20/HALAMAN) ====================
         function applyCategoryButtonStyle(btnBiasa, btnSulit, category) {
             if (!btnBiasa || !btnSulit) return;
             if (category === 'sulit') {
@@ -3365,7 +3206,6 @@
             );
         }
 
-        // ==================== BAHAGIAN ADMIN EKSKLUSIF ====================
         function approvePasswordReset(reqId) {
             const req = passwordResetRequests.find(r => r.id === reqId);
             if (!req) return;
@@ -3639,7 +3479,6 @@
             showToast('Kata laluan admin berjaya dikemaskini.', 'success');
         }
 
-        // ==================== STATISTIK, JADUAL SURAT & EKSPORT ====================
         function renderStats() {
             const total = letters.length;
             const keluar = letters.filter(l => l.jenis === 'keluar').length;
@@ -3802,7 +3641,6 @@
             showToast('Fail Excel (.xlsx) berjaya dimuat turun.', 'success');
         }
 
-        // ==================== CETAKAN RASMI ====================
         function openPrintChoiceModal() {
             const modalTitle = document.getElementById('print-modal-title');
             const modalDesc = document.getElementById('print-modal-desc');
@@ -3950,7 +3788,6 @@
             setTimeout(() => window.print(), 80);
         }
 
-        // ==================== BAR TATAL BIRU TERAPUNG ====================
         let isSyncingFromTable = false;
         let isSyncingFromFloating = false;
 
@@ -4018,7 +3855,6 @@
             }
         }
 
-        // ==================== MODAL PENGESAHAN & TOAST ====================
         function openConfirmModal(title, message, onConfirm) {
             pendingConfirmCallback = onConfirm;
             document.getElementById('confirm-title').textContent = title;
