@@ -1024,7 +1024,7 @@
                     </span>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900">Daftar Nombor Fail Personal</h2>
-                        <p class="text-xs text-slate-500">Masukkan No. Fail baharu secara satu per satu atau muat naik secara pukal menggunakan fail Excel.</p>
+                        <p class="text-xs text-slate-500">Masukkan No. Fail baharu secara satu per satu atau muat naik secara pukal (menyokong 1,000+ baris Excel).</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1079,7 +1079,7 @@
                     <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-800">
                             <i class="fa-solid fa-file-excel text-emerald-700 mr-1.5"></i>
-                            2. Pendaftaran Secara Pukal (Import Excel)
+                            2. Pendaftaran Secara Pukal (Import Excel — Kapasiti 1,000+ Rekod)
                         </p>
                         <p class="text-xs text-slate-500 mt-0.5">
                             Pilih kategori pukal dahulu, kemudian muat naik fail Excel (<code class="font-mono-code bg-white px-1.5 py-0.5 rounded border border-slate-200">.xlsx</code> / <code class="font-mono-code bg-white px-1.5 py-0.5 rounded border border-slate-200">.xls</code> / <code class="font-mono-code bg-white px-1.5 py-0.5 rounded border border-slate-200">.csv</code>).
@@ -2364,7 +2364,10 @@
 
         async function pushAllToCloud(silent = false) {
             const url = getCloudUrl();
-            if (!url || isCloudSyncing) return;
+            if (!url) return false;
+            if (isCloudSyncing) {
+                await new Promise(r => setTimeout(r, 400));
+            }
             isCloudSyncing = true;
             setSyncButtonLoading(true);
             updateCloudBadge('syncing', 'Menghantar ke Awan...');
@@ -2384,15 +2387,18 @@
                 await fetch(url, {
                     method: 'POST',
                     mode: 'no-cors',
+                    keepalive: true,
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
                 updateCloudBadge('connected', 'Awan Google Sheets Aktif');
                 if (!silent) showToast('Semua data berjaya disegerakkan ke Google Sheets.', 'success');
+                return true;
             } catch (_) {
                 updateCloudBadge('error', 'Ralat Sambungan Awan');
                 if (!silent) showToast('Gagal menghantar data ke Google Sheets.', 'error');
+                return false;
             } finally {
                 isCloudSyncing = false;
                 setSyncButtonLoading(false);
@@ -2614,7 +2620,7 @@
             const q = input.value.trim().toLowerCase();
             const matches = fileCodes.filter(item =>
                 item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q)
-            );
+            ).slice(0, 100);
 
             if (matches.length === 0) {
                 dropdown.innerHTML = `
@@ -2996,7 +3002,9 @@
 
             const selectedBulkCategory = document.getElementById('bulkFileCategory')?.value === 'sulit' ? 'sulit' : 'biasa';
             const btn = document.getElementById('btn-upload-register-bulk-files');
+            const infoEl = document.getElementById('bulk-excel-preview-info');
             if (btn) btn.disabled = true;
+            if (infoEl) infoEl.textContent = 'Sedang membaca & memproses fail Excel...';
 
             const reader = new FileReader();
             reader.onload = async (e) => {
@@ -3006,10 +3014,15 @@
                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
                     const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
 
+                    const codeMap = new Map();
+                    fileCodes.forEach((f, idx) => codeMap.set(f.code.toLowerCase(), idx));
+
                     let addedCount = 0;
                     let updatedCount = 0;
+                    const newItems = [];
 
-                    rows.forEach((row) => {
+                    for (let i = 0; i < rows.length; i++) {
+                        const row = rows[i];
                         const keys = Object.keys(row);
                         const codeRaw = row['No. Fail'] ?? row['No Fail'] ?? row['Kod Fail'] ?? (keys[0] ? row[keys[0]] : '');
                         const descRaw = row['Keterangan'] ?? row['Keterangan / Klasifikasi Fail'] ?? (keys[1] ? row[keys[1]] : '');
@@ -3019,23 +3032,32 @@
                         const category = selectedBulkCategory;
 
                         if (code && code.toLowerCase() !== 'no. fail' && code.toLowerCase() !== 'no fail') {
-                            const idx = fileCodes.findIndex(f => f.code.toLowerCase() === code.toLowerCase());
-                            if (idx !== -1) {
-                                fileCodes[idx] = { code, name, category };
+                            const keyLower = code.toLowerCase();
+                            if (codeMap.has(keyLower)) {
+                                const existingIdx = codeMap.get(keyLower);
+                                fileCodes[existingIdx] = { code, name, category };
                                 updatedCount++;
                             } else {
-                                fileCodes.unshift({ code, name, category });
+                                codeMap.set(keyLower, -1);
+                                newItems.push({ code, name, category });
                                 addedCount++;
                             }
                         }
-                    });
+                    }
 
                     if (addedCount === 0 && updatedCount === 0) {
                         showToast('Tiada baris No. Fail yang sah ditemui dalam fail Excel tersebut.', 'error');
+                        if (infoEl) infoEl.textContent = 'Tiada baris sah ditemui. Semak fail Excel anda.';
                         return;
                     }
 
+                    if (newItems.length > 0) {
+                        fileCodes = [...newItems.reverse(), ...fileCodes];
+                    }
+
                     saveUserFileCodes(false);
+                    if (infoEl) infoEl.textContent = `Sedang menghantar ${addedCount + updatedCount} rekod ke Google Sheets...`;
+
                     if (getCloudUrl()) {
                         await pushAllToCloud(true);
                     }
@@ -3043,14 +3065,14 @@
                     pendingBulkExcelFile = null;
                     if (fileInput) fileInput.value = '';
                     const nameEl = document.getElementById('selected-bulk-excel-name');
-                    const infoEl = document.getElementById('bulk-excel-preview-info');
                     if (nameEl) nameEl.textContent = 'Belum ada fail dipilih';
-                    if (infoEl) infoEl.textContent = 'Selesai didaftarkan. Pilih fail lain jika mahu daftar pukal lagi.';
+                    if (infoEl) infoEl.textContent = `Selesai! ${addedCount} ditambah & ${updatedCount} dikemaskini ke awan.`;
 
                     const catLabel = selectedBulkCategory === 'sulit' ? 'Sulit' : 'Biasa';
-                    showToast(`Berjaya! (${catLabel}): ${addedCount} ditambah, ${updatedCount} dikemaskini & diselaraskan ke awan.`, 'success');
+                    showToast(`Berjaya! (${catLabel}): ${addedCount} ditambah, ${updatedCount} dikemaskini & disimpan ke awan.`, 'success');
                 } catch (_) {
                     showToast('Gagal membaca fail Excel.', 'error');
+                    if (infoEl) infoEl.textContent = 'Ralat semasa membaca fail Excel.';
                 } finally {
                     if (btn) btn.disabled = false;
                 }
